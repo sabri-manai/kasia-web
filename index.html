@@ -178,127 +178,92 @@
         </div>
 
 
-        <!--
-          Netlify detects this form during deployment.
-
-          Change:
-          - "contact" only if you also change the hidden form-name value.
-          - action="/success.html" if using a different success page.
-        -->
-        <form
-          class="contact-form"
-          name="contact"
-          method="POST"
-          action="/success.html"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
+       <form
+        class="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        >
+        <!-- Web3Forms access key -->
+        <input
+            type="hidden"
+            name="access_key"
+            value="b416fed8-90fc-4737-a54e-c04b8c06183a"
         >
 
-          <!-- Required by Netlify -->
-          <input
+        <!-- Email subject -->
+        <input
             type="hidden"
-            name="form-name"
-            value="contact"
-          >
+            name="subject"
+            value="New contact form message"
+        >
 
-          <!-- Spam-protection field -->
-          <p class="hidden-field">
-            <label>
-              Do not fill this out:
-              <input name="bot-field">
-            </label>
-          </p>
+        <!-- Name shown in the notification email -->
+        <input
+            type="hidden"
+            name="from_name"
+            value="Website Contact Form"
+        >
 
+        <!-- Redirect after successful submission -->
+        <input
+            type="hidden"
+            name="redirect"
+            value="https://kasia-leptacz.netlify.app/success.html"
+        >
 
-          <div class="form-group">
+        <!-- Anti-spam field -->
+        <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden-field"
+            tabindex="-1"
+            autocomplete="off"
+        >
+
+        <div class="form-group">
             <label for="name">Name</label>
 
             <input
-              id="name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              placeholder="Your name"
-              required
+            id="name"
+            type="text"
+            name="name"
+            placeholder="Your name"
+            autocomplete="name"
+            required
             >
-          </div>
+        </div>
 
-
-          <div class="form-group">
+        <div class="form-group">
             <label for="email">Email address</label>
 
             <input
-              id="email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              placeholder="you@example.com"
-              required
+            id="email"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
             >
-          </div>
+        </div>
 
-
-          <div class="form-group">
-            <label for="phone">
-              Phone number
-              <span class="optional">(optional)</span>
-            </label>
-
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              autocomplete="tel"
-              placeholder="+48 000 000 000"
-            >
-          </div>
-
-
-          <div class="form-group">
-            <label for="subject">Subject</label>
-
-            <input
-              id="subject"
-              name="subject"
-              type="text"
-              placeholder="How can I help?"
-              required
-            >
-          </div>
-
-
-          <div class="form-group">
+        <div class="form-group">
             <label for="message">Message</label>
 
             <textarea
-              id="message"
-              name="message"
-              rows="6"
-              placeholder="Tell me briefly about your project..."
-              required
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Write your message..."
+            required
             ></textarea>
-          </div>
+        </div>
 
-
-          <div class="privacy-row">
-            <input
-              id="privacy"
-              name="privacy-consent"
-              type="checkbox"
-              required
-            >
-
-            <label for="privacy">
-              I agree that the information provided may be used to respond
-              to my enquiry.
-            </label>
-          </div>
-
-
-          <button type="submit" class="button button-primary submit-button">
+        <button
+            type="submit"
+            class="button button-primary submit-button"
+        >
             Send message
-          </button>
-
+        </button>
         </form>
 
       </div>
